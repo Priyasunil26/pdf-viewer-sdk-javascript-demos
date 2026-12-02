@@ -142,9 +142,6 @@ var apiMap = {
     }
 };
 
-// Toolbar item metadata: every built-in toolbar option is sourced from this
-// list so we can drive the MultiSelect and the PDF Viewer toolbar from the
-// same source of truth.
 var toolbarItemOptions = [
     { id: 'OpenOption',         text: 'Open' },
     { id: 'PageNavigationTool', text: 'Previous Page / Next Page / Page Number' },
@@ -449,11 +446,9 @@ function updateToolbar() {
     try {
         if (typeof primaryToolbarViewer.refreshToolbar === 'function') {
             primaryToolbarViewer.refreshToolbar();
-        } else if (primaryToolbarViewer.toolbarModule &&
-            typeof primaryToolbarViewer.toolbarModule.refreshToolbar === 'function') {
+        } else if (primaryToolbarViewer.toolbarModule && typeof primaryToolbarViewer.toolbarModule.refreshToolbar === 'function') {
             primaryToolbarViewer.toolbarModule.refreshToolbar();
-        } else if (primaryToolbarViewer.toolbar &&
-            typeof primaryToolbarViewer.toolbar.refresh === 'function') {
+        } else if (primaryToolbarViewer.toolbar && typeof primaryToolbarViewer.toolbar.refresh === 'function') {
             primaryToolbarViewer.toolbar.refresh();
         }
     } catch (e) { /* no-op */ }
@@ -491,7 +486,7 @@ function addToolbarButton() {
         setTimeout(release, 50);
     }
 
-    var type = customItemTypeDropdown && customItemTypeDropdown.value ?
+    var type = (customItemTypeDropdown && customItemTypeDropdown.value) ?
         String(customItemTypeDropdown.value) : '';
     var apiDropdownValue = pendingApi;
 
@@ -541,8 +536,8 @@ function addToolbarButton() {
             newMappings[key] = customButtonMappings[key];
         }
     }
-    var uniqueId = generateUniqueId(button.type === 'text' ? 'customButton' : 'iconButton');
     var newItem;
+    var uniqueId = generateUniqueId('customButton');
     if (button.type === 'text') {
         var styles = button.styles || {};
         newItem = {
@@ -561,6 +556,7 @@ function addToolbarButton() {
             '}';
         injectStyleTag(css);
     } else {
+        uniqueId = generateUniqueId('iconButton');
         var iconClass = button.icon || '';
         var prefixIcon = iconClass.indexOf('e-icons ') === 0 ? iconClass : 'e-icons ' + iconClass;
         newItem = {
@@ -1057,14 +1053,25 @@ function buildIconDialog() {
     });
 }
 
-function handleIconTileClick(e) {
-    handleIconSelection(e.currentTarget.getAttribute('data-icon'));
-}
-
 function populateDialogIconGrid() {
     var grid = document.getElementById('iconDialogGrid');
     if (!grid) { return; }
     grid.innerHTML = '';
+    // Attach a single delegated click listener (once) instead of per-tile
+    // closures created inside the loop, so each tile resolves its icon at
+    // click time from its own data-icon attribute.
+    if (!grid.__ptcIconGridWired) {
+        grid.__ptcIconGridWired = true;
+        grid.addEventListener('click', function (e) {
+            var tile = e.target;
+            while (tile && tile !== grid && !tile.hasAttribute('data-icon')) {
+                tile = tile.parentNode;
+            }
+            if (tile && tile !== grid && tile.hasAttribute('data-icon')) {
+                handleIconSelection(tile.getAttribute('data-icon'));
+            }
+        });
+    }
     for (var i = 0; i < availableIcons.length; i++) {
         var iconClass = availableIcons[i];
         var tile = document.createElement('div');
@@ -1072,7 +1079,6 @@ function populateDialogIconGrid() {
         tile.setAttribute('data-icon', iconClass);
         tile.title = iconClass;
         tile.innerHTML = '<span class="e-icons ' + iconClass + '" style="pointer-events:none;"></span>';
-        tile.addEventListener('click', handleIconTileClick);
         grid.appendChild(tile);
     }
     refreshIconDialogPreview();

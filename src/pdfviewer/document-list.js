@@ -49,6 +49,7 @@ this.default = function () {
     var commandClick = function (args) {
         mode = args.mode;
         dialogObj.header = args.FileName;
+        viewer.isThumbnailViewOpen = false;
         if (mode === 'View') {
             viewer.enableStickyNotesAnnotation = false;
             viewer.enableAnnotationToolbar = false;

@@ -1,40 +1,566 @@
-<div class="control-section">
-    <div class="content-wrapper">
-        <div id="pdfViewer" style="height:calc(100vh - 230px); width:100%;">
+<div>
+    <div class="col-lg-9 control-section pdfviewer-control-section">
+        <div class="content-wrapper">
+            <div id="pdfViewer" style="height:calc(100vh - 230px); width:100%; display: block;"></div>
+        </div>
+    </div>
+    <div class="col-lg-3 pv-property-section main-panel">
+        <div class="property-panel-header header-panel sb-content-tab-header" id="pv-property-header">
+            Properties
+            <button class="e-btn e-lib e-flat e-icon-btn" id="resetButton">
+                <span class="e-icons e-refresh e-btn-icon"></span>
+            </button>
+        </div>
+        <!-- property panel starting here -->
+        <div class="pv-property-panel-content">
+            <!-- Form Field Type -->
+            <div class="pdfviewer-text-content"><span>Field Type</span></div>
+            <div class="input-item">
+                <select id="fieldType" style="width: 100%;">
+                    <option value="Textbox">Textbox</option>
+                    <option value="Password">Password</option>
+                    <option value="CheckBox">Checkbox</option>
+                    <option value="RadioButton">Radio Button</option>
+                    <option value="DropDown">Dropdown</option>
+                    <option value="ListBox">List Box</option>
+                    <option value="SignatureField">Signature</option>
+                    <option value="InitialField">Initial</option>
+                    <option value="Barcode">Barcode</option>
+                    <option value="ButtonField">Button</option>
+                    <option value="DateField">Date Picker</option>
+                    <option value="TimeField">Time Picker</option>
+                </select>
+            </div>
+
+            <!-- Field Name -->
+            <div class="pdfviewer-input-title"><span>Field Name</span></div>
+            <div class="input-item">
+                <input id="fieldName" type="text" />
+            </div>
+
+            <!-- Page Number -->
+            <div class="pdfviewer-input-title"><span>Page Number</span></div>
+            <div class="input-item">
+                <input id="pageNumber" type="text" />
+            </div>
+
+            <!-- Bounds Settings -->
+            <div class="pdfviewer-input-title"><span>Bounds Settings:</span></div>
+            <div class="inner-container" style="padding: 0 0px 24px 0px;">
+                <table class="inner-table settings-table">
+                    <tbody>
+                        <tr class="table-row">
+                            <td class="left-item">
+                                <div class="pdfviewer-table-input-title"><span>X Position</span></div>
+                                <div class="input-item">
+                                    <input id="xPosition" type="text" />
+                                </div>
+                            </td>
+                            <td class="right-item">
+                                <div class="pdfviewer-table-input-title"><span>Y Position</span></div>
+                                <div class="input-item">
+                                    <input id="yPosition" type="text" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="table-row">
+                            <td class="left-item">
+                                <div class="pdfviewer-table-input-title"><span>Width</span></div>
+                                <div class="input-item">
+                                    <input id="width" type="text" />
+                                </div>
+                            </td>
+                            <td class="right-item">
+                                <div class="pdfviewer-table-input-title"><span>Height</span></div>
+                                <div class="input-item">
+                                    <input id="height" type="text" />
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Field Behavior -->
+            <div id="fieldBehaviorSection">
+                <div class="pdfviewer-input-title"><span>Field Behavior:</span></div>
+                <div class="inner-container" style="padding: 0 12px 0 12px;">
+                    <div id="requiredContainer" class="check-box-row">
+                        <input type="checkbox" id="isRequired" />
+                        <label for="isRequired" class="pdfviewer-contextmenu-checkbox-label">Required</label>
+                    </div>
+                    <div id="readOnlyContainer" class="check-box-row">
+                        <input type="checkbox" id="isReadOnly" />
+                        <label for="isReadOnly" class="pdfviewer-contextmenu-checkbox-label">Read Only</label>
+                    </div>
+                    <div id="signedCheckboxContainer" class="check-box-row" style="display: none;">
+                        <input type="checkbox" id="isSigned" disabled />
+                        <label for="isSigned" class="pdfviewer-contextmenu-checkbox-label">Signed</label>
+                    </div>
+                    <div id="checkboxStateContainer" class="check-box-row" style="display: none;">
+                        <input type="checkbox" id="isChecked" />
+                        <label for="isChecked" class="pdfviewer-contextmenu-checkbox-label">Checked</label>
+                    </div>
+
+                    <div id="radioButtonStateContainer" class="check-box-row" style="display: none;">
+                        <input type="checkbox" id="isRadioSelected" />
+                        <label for="isRadioSelected" class="pdfviewer-contextmenu-checkbox-label">Selected</label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="barcodeSettingsContainer" style="display: none;">
+                <div class="pdfviewer-input-title"><span>Barcode Type</span></div>
+                <div class="input-item">
+                    <select id="barcodeSymbology" style="width: 100%;">
+                        <option value="PDF417">PDF417</option>
+                        <option value="QRCode">QR Code</option>
+                        <option value="DataMatrix">Data Matrix</option>
+                    </select>
+                </div>
+                <div class="pdfviewer-input-title"><span>Barcode Value Format</span></div>
+                <div class="input-item">
+                    <select id="barcodeValueFormat" style="width: 100%;">
+                        <option value="TabDelimited">Tab Delimited</option>
+                        <option value="Xml">Xml</option>
+                        <option value="CustomValue">Custom Value</option>
+                    </select>
+                </div>
+                <div id="barcodeFieldsContainer">
+                    <div class="pdfviewer-input-title"><span>Select Field for Calculation</span></div>
+                    <div class="input-item">
+                        <input id="barcodeFields" type="text" />
+                    </div>
+                </div>
+                <div id="barcodeCustomValueContainer" style="display: none;">
+                    <div class="pdfviewer-input-title"><span>Custom Value</span></div>
+                    <div class="input-item">
+                        <input id="barcodeCustomValue" type="text" />
+                    </div>
+                </div>
+                <div id="includeFieldNameContainer" class="check-box-row">
+                    <input type="checkbox" id="includeFieldNames" />
+                    <label for="includeFieldNames" class="pdfviewer-contextmenu-checkbox-label">Include Field
+                        Name</label>
+                </div>
+                <div class="pdfviewer-input-title"><span>Caption</span></div>
+                <div class="input-item">
+                    <input id="barcodeCaption" type="text" />
+                </div>
+            </div>
+
+            <div id="buttonActionContainer" style="display: none;">
+                <div class="pdfviewer-input-title"><span>Button Caption</span></div>
+                <div class="input-item">
+                    <input id="buttonCaption" type="text" />
+                </div>
+                <div class="pdfviewer-input-title"><span>Action Trigger</span></div>
+                <div class="input-item">
+                    <select id="buttonActionTrigger" style="width: 100%;">
+                        <option value="mouseUp">Mouse Up</option>
+                        <option value="mouseDown">Mouse Down</option>
+                        <option value="mouseEnter">Mouse Enter</option>
+                        <option value="mouseLeave">Mouse Leave</option>
+                        <option value="gotFocus">Got Focus</option>
+                        <option value="lostFocus">Lost Focus</option>
+                    </select>
+                </div>
+                <div class="pdfviewer-input-title"><span>Action</span></div>
+                <div class="input-item">
+                    <select id="buttonAction" style="width: 100%;">
+                        <option value="None">None</option>
+                        <option value="GoTo">Go To Page</option>
+                    </select>
+                </div>
+                <div id="buttonDestinationContainer" style="display: none;">
+                    <div class="pdfviewer-input-title"><span>Destination Page</span></div>
+                    <div class="input-item">
+                        <input id="destinationPage" type="text" />
+                    </div>
+                    <div class="inner-container" style="padding: 0 0 12px 0;">
+                        <table class="inner-table settings-table">
+                            <tbody>
+                                <tr class="table-row">
+                                    <td class="left-item">
+                                        <div class="pdfviewer-table-input-title"><span>X</span></div>
+                                        <div class="input-item">
+                                            <input id="actionX" type="text" />
+                                        </div>
+                                    </td>
+                                    <td class="right-item">
+                                        <div class="pdfviewer-table-input-title"><span>Y</span></div>
+                                        <div class="input-item">
+                                            <input id="actionY" type="text" />
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pdfviewer-input-title"><span>Zoom Level</span></div>
+                    <div class="input-item">
+                        <input id="zoomValue" type="text" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tooltip & Default Value -->
+            <div class="pdfviewer-input-title"><span>Tooltip</span></div>
+            <div class="input-item">
+                <input id="tooltip" type="text" />
+            </div>
+
+            <div id="valueSection">
+                <div id="valueInputContainer" class="pdfviewer-input-title"><span>Value</span></div>
+                <div id="valueInputItem" class="input-item">
+                    <input id="defaultValue" type="text" />
+                </div>
+            </div>
+
+            <div id="dateFormatSection" style="display: none;">
+                <div class="pdfviewer-input-title"><span>Date Format</span></div>
+                <div class="input-item">
+                    <select id="dateFormat" style="width: 100%;">
+                        <option value="m/d/yy">m/d/yy</option>
+                        <option value="m/d">m/d</option>
+                        <option value="m/d/yyyy">m/d/yyyy</option>
+                        <option value="mm/dd/yy">mm/dd/yy</option>
+                        <option value="mm/dd/yyyy">mm/dd/yyyy</option>
+                        <option value="mm/yy">mm/yy</option>
+                        <option value="mm/yyyy">mm/yyyy</option>
+                        <option value="d-mmm">d-mmm</option>
+                        <option value="d-mmm-yy">d-mmm-yy</option>
+                        <option value="d-mmm-yyyy">d-mmm-yyyy</option>
+                        <option value="dd-mmm-yy">dd-mmm-yy</option>
+                        <option value="dd-mmm-yyyy">dd-mmm-yyyy</option>
+                        <option value="yy-mm-dd">yy-mm-dd</option>
+                        <option value="yyyy-mm-dd">yyyy-mm-dd</option>
+                        <option value="mmm-yy">mmm-yy</option>
+                        <option value="mmm-yyy">mmm-yyy</option>
+                        <option value="mmm-yyyy">mmm-yyyy</option>
+                        <option value="mmm d, yyyy">mmm d, yyyy</option>
+                        <option value="mmmm d, yyyy">mmmm d, yyyy</option>
+                        <option value="m/d/yy h:MM tt">m/d/yy h:MM tt</option>
+                        <option value="m/d/yyyy h:MM tt">m/d/yyyy h:MM tt</option>
+                        <option value="m/d/yy HH:MM">m/d/yy HH:MM</option>
+                        <option value="m/d/yyyy HH:MM">m/d/yyyy HH:MM</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="timeFormatSection" style="display: none;">
+                <div class="pdfviewer-input-title"><span>Time Format</span></div>
+                <div class="input-item">
+                    <select id="timeFormat" style="width: 100%;">
+                        <option value="HH:MM">HH:MM</option>
+                        <option value="h:MM tt">h:MM tt</option>
+                        <option value="HH:MM:ss">HH:MM:ss</option>
+                        <option value="h:MM:ss tt">h:MM:ss tt</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="optionsSection" style="display: none;">
+                <div class="pdfviewer-input-title"><span>Options</span></div>
+                <div class="input-item">
+                    <input id="fieldOptions" type="text" />
+                </div>
+            </div>
+
+            <!-- Appearance Settings -->
+            <div id="appearanceSection">
+                <div class="pdfviewer-input-title"><span>Appearance:</span></div>
+                <div class="inner-container" style="padding: 0 0 24px 0;">
+                    <table class="inner-table settings-table">
+                        <tbody>
+                            <tr class="table-row">
+                                <td class="left-item">
+                                    <div class="pdfviewer-table-input-title"><span>Background Color</span></div>
+                                    <div class="input-item">
+                                        <input id="bgColor" type="text" />
+                                    </div>
+                                </td>
+                                <td class="right-item">
+                                    <div class="pdfviewer-table-input-title"><span>Border Color</span></div>
+                                    <div class="input-item">
+                                        <input id="borderColor" type="text" />
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="table-row">
+                                <td class="left-item">
+                                    <div class="pdfviewer-table-input-title"><span>Border Width</span></div>
+                                    <div class="input-item">
+                                        <input id="borderWidth" type="text" />
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- Font Settings -->
+            <div id="fontPropertiesSection">
+                <div class="pdfviewer-input-title"><span>Font Properties:</span></div>
+                <div class="inner-container" style="padding: 12px 12px 24px 12px;">
+                    <div class="pdfviewer-text-content" style="margin-top: 0%;"><span>Font Family</span></div>
+                    <div class="input-item">
+                        <select id="fontFamily" style="width: 100%;">
+                            <option value="Helvetica">Helvetica</option>
+                            <option value="Courier">Courier</option>
+                            <option value="Times New Roman">Times New Roman</option>
+                            <option value="Symbol">Symbol</option>
+                            <option value="ZapfDingbats">ZapfDingbats</option>
+                        </select>
+                    </div>
+
+                    <div class="pdfviewer-input-title"><span>Font Size</span></div>
+                    <div class="input-item">
+                        <input id="fontSize" type="text" />
+                    </div>
+
+                    <div class="pdfviewer-input-title"><span>Font Color</span></div>
+                    <div class="input-item">
+                        <input id="fontColor" type="text" />
+                    </div>
+
+                    <div class="pdfviewer-input-title"><span>Text Alignment</span></div>
+                    <div class="input-item">
+                        <select id="textAlignment" style="width: 100%;">
+                            <option value="Left">Left</option>
+                            <option value="Center">Center</option>
+                            <option value="Right">Right</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="property-panel-footer sb-content-tab-header" style="border-bottom: none;" id="pv-property-footer">
+            <!-- Action Buttons -->
+            <div style="padding: 12px;">
+                <div class="button-section">
+                    <button id="addFieldButton" class="e-btn e-lib e-primary">Add Field</button>
+                    <button id="updateFieldButton" class="e-btn e-lib">Update Field</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
 <div id="action-description">
-    <p>This sample demonstrates the creation of the supported Form fields in the PDF Viewer such as Textbox, Password,
-        Checkbox, Radio Button, Drop Down, List box, Signature, and Initial. We can also customize these fields and can
-        include new fields through the user interaction by switching to the designer mode.</p>
+    <p>This sample demonstrates the creation and customization of the supported Form fields in the PDF Viewer such as
+        Textbox, Password, Checkbox, Radio Button, Drop Down, List box, Signature, Initial, Barcode, Button, Date
+        Picker, and Time Picker. Form fields can be created programmatically or interactively through the Form Designer
+        mode, with full control over appearance and behavior through the property panel.</p>
 </div>
 
- <div id="description">
-            <p>
-                This sample demonstrates creating and customizing supported form fields in the PDF Viewer form designer mode, including Textbox, Password, Checkbox, Radio Button, Drop Down, List box, Signature, and Initial. Fields can be added programmatically or interactively and behavior can be customized through properties and events.
-            </p>
+<div id="description">
+    <p>
+        This sample demonstrates creating and customizing supported form fields in the PDF Viewer form designer mode.
+        Fields can be added programmatically or interactively, and all properties can be customized through the
+        intuitive property panel.
+    </p>
 
-            <p><strong>Key Features</strong></p>
-            <ul>
-                <li>Create and add form fields programmatically using <code>addFormField</code></li>
-                <li>Support for Textbox, Password, Checkbox, Radio Button, Drop Down, List box, Signature, and Initial form fields</li>
-                <li>Interactive form field creation through the Form Designer toolbar</li>
-                <li>Customize form field appearance and properties</li>
-                <li>Form field APIs and events for customization</li>
-            </ul>
+    <p><strong>Key Features</strong></p>
+    <ul>
+        <li>Create form fields programmatically using <code>addFormField</code></li>
+        <li>Update existing fields using <code>updateFormField</code></li>
+        <li>Delete form fields using <code>deleteFormField</code></li>
+        <li>Support for Textbox, Password, Checkbox, Radio Button, Dropdown, List Box, Signature, Initial, Barcode,
+            Button, Date Picker, and Time Picker fields</li>
+        <li>Interactive form field creation through the Form Designer toolbar</li>
+        <li>Customize appearance: background color, border color, border width</li>
+        <li>Customize font: family, size, color, alignment</li>
+        <li>Set field behavior: required, read-only, tooltip, default value</li>
+        <li>Real-time property updates on field selection</li>
+    </ul>
 
-            <p><strong>Documentation Links</strong></p>
-            <ul>
-                <li><a target="_blank" href="https://help.syncfusion.com/document-processing/pdf/pdf-viewer/javascript-es5/forms/overview-create-forms">Form Designer Overview</a></li>
-                <li><a target="_blank" href="https://help.syncfusion.com/document-processing/pdf/pdf-viewer/javascript-es5/forms/manage-form-fields/create-form-fields">Create Form Fields</a></li>
-                <li><a target="_blank" href="https://help.syncfusion.com/document-processing/pdf/pdf-viewer/javascript-es5/forms/manage-form-fields/customize-form-fields">Customize Form Fields</a></li>
-            </ul>
+    <p><strong>Documentation Links</strong></p>
+    <ul>
+        <li><a target="_blank"
+                href="https://help.syncfusion.com/document-processing/pdf/pdf-viewer/javascript-es5/forms/overview-create-forms">Form
+                Designer Overview</a></li>
+        <li><a target="_blank"
+                href="https://help.syncfusion.com/document-processing/pdf/pdf-viewer/javascript-es5/forms/manage-form-fields/create-form-fields">Create
+                Form Fields</a></li>
+        <li><a target="_blank"
+                href="https://help.syncfusion.com/document-processing/pdf/pdf-viewer/javascript-es5/forms/manage-form-fields/customize-form-fields">Customize
+                Form Fields</a></li>
+    </ul>
 
-            <p><strong>More Resources</strong></p>
-            <ul>
-                <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default">PDF Viewer API Reference</a></li>
-                <li><a target="_blank" href="https://www.syncfusion.com/pdf-viewer-sdk/javascript-pdf-viewer">JavaScript PDF Viewer Overview</a></li>
-            </ul>
-        </div>
+    <p><strong>More Resources</strong></p>
+    <ul>
+        <li><a target="_blank"
+                href="https://ej2.syncfusion.com/javascript/documentation/api/pdfviewer/index-default">PDF Viewer API
+                Reference</a></li>
+        <li><a target="_blank" href="https://www.syncfusion.com/pdf-viewer-sdk/javascript-pdf-viewer">JavaScript PDF
+                Viewer Overview</a></li>
+    </ul>
+</div>
+
+<style>
+    .header-panel {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0px;
+        z-index: 2;
+        background-color: white;
+        border-bottom: 1px solid #D7D7D7;
+        padding-bottom: 5px;
+        margin-bottom: 16px;
+    }
+
+    .inner-table td {
+        text-wrap: nowrap;
+        padding: 12px 12px 0 12px;
+        width: 50%;
+    }
+
+    .main-panel {
+        border-left: 1px solid #D7D7D7;
+        height: calc(-190px + 100vh);
+        overflow-y: scroll;
+        padding-bottom: 0px;
+    }
+
+    .control_wrapper {
+        max-width: 505px;
+        margin: auto;
+    }
+
+    .e-input-group {
+        font-size: 16px;
+    }
+
+    .input-item {
+        margin-top: 0px;
+    }
+
+    .inner-container {
+        margin-top: 15px;
+        border: 1px solid rgba(196, 199, 197, 1);
+    }
+
+    .inner-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .property-panel-footer {
+        padding: 10px 0px 16px 0px;
+        position: sticky;
+        bottom: 0;
+        background-color: white;
+        z-index: 1;
+        border-top: 1px solid #D7D7D7;
+        margin-top: 16px;
+    }
+
+    .button-section {
+        text-align: center;
+        display: flex;
+        justify-content: end;
+        gap: 12px;
+        flex-wrap: wrap-reverse;
+    }
+
+    .button-section button {
+        font-size: 12px;
+        padding: 8.2px 16px;
+    }
+
+    .pdfviewer-input-title .check-box-row {
+        padding: 5px;
+    }
+
+    .table-items {
+        display: flex;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+
+    .pdfviewer-property-section {
+        padding: 20px 15px;
+    }
+
+    .pdfviewer-contextmenu-checkbox-label {
+        padding: 10px;
+        margin-bottom: 0;
+        font-weight: 400;
+    }
+
+    .check-box-row .e-checkbox-wrapper .e-label {
+        font-weight: 400;
+    }
+
+    .pdfviewer-control-section {
+        border-right: 1px solid #D7D7D7;
+    }
+
+    .header-pdfviewer {
+        font-weight: 600;
+        padding: 20px 2px;
+    }
+
+    .pdfviewer-input-title {
+        margin-top: 12px;
+        font-size: 12px;
+    }
+
+    .pdfviewer-text-content {
+        font-size: 12px;
+    }
+
+    .pdfviewer-table-input-title {
+        margin-top: 6px;
+        font-size: 11px;
+    }
+
+    .settings-table {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .table-row {
+        display: flex;
+        width: 100%;
+    }
+
+    .left-item,
+    .right-item {
+        width: 50%;
+    }
+
+    body.bootstrap5\.3-dark #pv-property-header {
+        background-color: #212529;
+        border-bottom: 1px solid #D7D7D7;
+    }
+
+    body.bootstrap5\.3-dark #pv-property-footer {
+        background-color: #212529;
+        border-top: 1px solid #D7D7D7;
+    }
+
+    body.tailwind3-dark #pv-property-header,
+    body.tailwind3-dark #pv-property-footer {
+        background-color: #111827;
+    }
+
+    .check-box-row {
+        display: flex;
+        align-items: center;
+    }
+
+    .check-box-row input[type="checkbox"] {
+        margin-right: 8px;
+    }
+</style>

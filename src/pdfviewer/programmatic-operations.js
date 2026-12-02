@@ -28,6 +28,9 @@ this.default = function () {
                 "DropdownTool",
                 "ListboxTool",
                 "DrawSignatureTool",
+                'ButtonTool',
+                'BarcodeTool',
+                'DateTimeTool',
                 "DeleteTool"
             ]}
     });
@@ -648,7 +651,7 @@ this.default = function () {
         if (property === 'thickness' && (annotationListObj.value === 'StickyNotes' || annotationListObj.value === 'Stamp' || annotationListObj.value === 'CustomStamp') && selectedAnnotation.annotationSelected) {
             updateAnnotationButtonObj.disabled = true;
         }
-        if ((property === 'x' || property === 'y') && (selectedAnnotation.annotationType === "Polygon" || selectedAnnotation.annotationType === "Area" || selectedAnnotation.annotationType === 'Volume' || selectedAnnotation.annotationType === 'Perimeter' || selectedAnnotation.annotationType === "Highlight" || selectedAnnotation.annotationType === "Underline" || selectedAnnotation.annotationType === "Strikethrough") && selectedAnnotation.annotationSelected && event.isInteracted) {
+        if ((property === 'x' || property === 'y') && (selectedAnnotation.annotationType === "Polygon" || selectedAnnotation.annotationType === "Cloud" || selectedAnnotation.annotationType === "Area" || selectedAnnotation.annotationType === 'Volume' || selectedAnnotation.annotationType === 'Perimeter' || selectedAnnotation.annotationType === "Highlight" || selectedAnnotation.annotationType === "Underline" || selectedAnnotation.annotationType === "Strikethrough") && selectedAnnotation.annotationSelected && event.isInteracted) {
             updateAnnotationButtonObj.disabled = true;
         }
         if((property === 'width' || property === 'height') && selectedAnnotation.annotationSelected && event.isInteracted) {
@@ -807,6 +810,7 @@ this.default = function () {
                     break;
                 }
             case 'Polygon':
+            case 'Cloud':
             case 'Perimeter':
             case 'Area':
             case 'Volume':
@@ -899,6 +903,7 @@ this.default = function () {
                     break;
                 }
             case 'Ink':
+            case 'FreehandHighlight':
                 {
                     (document.getElementById("strokethickenssIstrue")).style.display = "flex";
                     (document.getElementById("deladdboundsButtonsIstrue")).style.display = "none";
@@ -980,6 +985,68 @@ this.default = function () {
                     resetAnnotationProperties();
                     break;
                 }
+            case 'Callout':
+                {
+                    (document.getElementById("strokethickenssIstrue")).style.display = "flex";
+                    (document.getElementById("deladdboundsButtonsIstrue")).style.display = "none";
+                    (document.getElementById("colorFillerIstrue")).style.display = "block";
+                    (document.getElementById("XYRowIstrue")).style.display = "flex";
+                    (document.getElementById("heightwidthrowIstrue")).style.display = "flex";
+                    (document.getElementById("X1Y1RowIstrue")).style.display = "none";
+                    (document.getElementById("X2Y2RowIstrue")).style.display = "none";
+                    (document.getElementById("lineIstrue")).style.display = "none";
+                    (document.getElementById("distanceIstrue")).style.display = "none";
+                    (document.getElementById("polygonIstrue")).style.display = "none";
+                    (document.getElementById("inkAnnotationIstrue")).style.display = "none";
+                    (document.getElementById("stampClickedIStrue")).style.display = "none";
+                    (document.getElementById("freeTextIstrue")).style.display = "block";
+                    (document.getElementById("innerfreeTextIstrue")).style.display = "block";
+                    (document.getElementById("fileUploaderIsTrue")).style.display = "none";
+                    selectedAnnotation.width = 200;
+                    selectedAnnotation.height = 40;
+                    selectedAnnotation.opacity = 100;
+                    selectedAnnotation.thickness = 1;
+                    selectedAnnotation.fillColor = "#00000000";
+                    selectedAnnotation.strokeColor = "#ff0000";
+                    selectedAnnotation.defaultText = "Syncfusion";
+                    selectedAnnotation.fontFamily = "Helvetica";
+                    selectedAnnotation.alignment = "Left";
+                    selectedAnnotation.fontStyle = "None";
+                    selectedAnnotation.fontSize = 16;
+                    selectedAnnotation.fontColor = "#000000";
+                    selectedAnnotation.author = "Guest";
+                    selectedAnnotation.comment = "New Comment";
+                    clearTable();
+                    resetAnnotationProperties();
+                    break;
+                }
+            case 'InternalPageLink':
+                {
+                    (document.getElementById("strokethickenssIstrue")).style.display = "flex";
+                    (document.getElementById("deladdboundsButtonsIstrue")).style.display = "none";
+                    (document.getElementById("colorFillerIstrue")).style.display = "block";
+                    (document.getElementById("XYRowIstrue")).style.display = "flex";
+                    (document.getElementById("heightwidthrowIstrue")).style.display = "flex";
+                    (document.getElementById("X1Y1RowIstrue")).style.display = "none";
+                    (document.getElementById("X2Y2RowIstrue")).style.display = "none";
+                    (document.getElementById("lineIstrue")).style.display = "none";
+                    (document.getElementById("distanceIstrue")).style.display = "none";
+                    (document.getElementById("polygonIstrue")).style.display = "none";
+                    (document.getElementById("inkAnnotationIstrue")).style.display = "none";
+                    (document.getElementById("stampClickedIStrue")).style.display = "none";
+                    (document.getElementById("freeTextIstrue")).style.display = "none";
+                    (document.getElementById("innerfreeTextIstrue")).style.display = "none";
+                    (document.getElementById("fileUploaderIsTrue")).style.display = "none";
+                    selectedAnnotation.width = 150;
+                    selectedAnnotation.height = 75;
+                    selectedAnnotation.opacity = 100;
+                    selectedAnnotation.thickness = 1;
+                    selectedAnnotation.strokeColor = selectedAnnotation.annotationType === "ExternalUrlLink" ? "#FF0000" : "#1433e3";
+                    selectedAnnotation.fillColor = "#00000000";
+                    clearTable();
+                    resetAnnotationProperties();
+                    break;
+                }
             case 'CustomStamp':
                 {
                     (document.getElementById("strokethickenssIstrue")).style.display = "none";
@@ -1044,16 +1111,17 @@ this.default = function () {
                 selectedAnnotation.lineHeadEnd = "None";
                 selectedAnnotation.lineHeadStart = "None";
             }
-            if (shapeAnnotation === "Rectangle" || shapeAnnotation === "Circle" || shapeAnnotation === "Radius") {
+            if (shapeAnnotation === "Rectangle" || shapeAnnotation === "Circle" || shapeAnnotation === "Radius" ||
+    shapeAnnotation === "Cloud") {
                 selectedAnnotation.width = 100;
                 selectedAnnotation.height = 100;
             }
-            else if (shapeAnnotation === "Ink") {
+            else if (shapeAnnotation === "Ink" || shapeAnnotation === "FreehandHighlight") {
                 selectedAnnotation.width = 150;
                 selectedAnnotation.height = 60;
                 selectedAnnotation.fillColor = "ffffff00";
             }
-            else if (shapeAnnotation === "FreeText") {
+            else if (shapeAnnotation === "FreeText" || shapeAnnotation === "Callout") {
                 selectedAnnotation.width = 150;
                 selectedAnnotation.height = 26.5;
                 selectedAnnotation.defaultText = "Free Text";
@@ -1163,10 +1231,14 @@ this.default = function () {
             document.getElementById('repliesList').style.display = "none";
             selectedAnnotation.allowedInteractions = ["None"];
             selectedAnnotation.strokeColor = "#FF0000";
-            if (selectedAnnotation.annotationType === "FreeText") {
+            if (selectedAnnotation.annotationType === "FreeText" || selectedAnnotation.annotationType === "Callout") {
                 selectedAnnotation.strokeColor = "#FFFFFF00";
             }
             selectedAnnotation.fillColor = "#00000000";
+            if (selectedAnnotation.annotationType === "Cloud") {
+                selectedAnnotation.strokeColor = "#FFFFFF00";
+                selectedAnnotation.fillColor = "#00000000";
+            }
             if (selectedAnnotation.annotationType === "Highlight") {
                 selectedAnnotation.fillColor = "#ffff00";
             }
@@ -1189,7 +1261,7 @@ this.default = function () {
             selectedAnnotation.replyAuthor = "Guest";
             selectedAnnotation.replyComments = [];
             selectedAnnotation.vertexPointCount = 0;
-            if (shapeAnnotation === "Highlight" || shapeAnnotation === "Underline" || shapeAnnotation === "Strikethrough" || shapeAnnotation === "Squiggly" || shapeAnnotation === "FreeText" || shapeAnnotation === "Polygon" || shapeAnnotation === "Volume" || shapeAnnotation === "Area" || shapeAnnotation === "Perimeter") {
+            if (shapeAnnotation === "Highlight" || shapeAnnotation === "Underline" || shapeAnnotation === "Strikethrough" || shapeAnnotation === "Squiggly" || shapeAnnotation === "FreeText" || shapeAnnotation === "Callout" || shapeAnnotation === "Polygon" || shapeAnnotation === "Cloud" || shapeAnnotation === "Volume" || shapeAnnotation === "Area" || shapeAnnotation === "Perimeter") {
                 selectedAnnotation.x = 10;
                 selectedAnnotation.y = 10;
             }
@@ -1268,7 +1340,7 @@ this.default = function () {
         replyStatusObj.dataBind();
         
         //Binding properties for text properties panel 
-        if (shapeAnnotation === "FreeText") {
+        if (shapeAnnotation === "FreeText" || shapeAnnotation === "Callout") {
             defaultTextObj.value = selectedAnnotation.defaultText;
             defaultTextObj.dataBind();
             fontFamilyListObj.value = selectedAnnotation.fontFamily;
@@ -1352,6 +1424,7 @@ this.default = function () {
                     break;
                 }
             case "Polygon":
+            case "Cloud":
             case "Perimeter":
             case "Area":
             case "Volume":
@@ -1359,6 +1432,15 @@ this.default = function () {
                     if (selectedAnnotation.vertexPoints.length === 0) {
                         if (selectedAnnotation.annotationType === "Polygon") {
                             selectedAnnotation.vertexPoints.push({ x: 100, y: 39 }, { x: 142, y: 10 }, { x: 189, y: 38 }, { x: 178, y: 81 }, { x: 111, y: 81 }, { x: 100, y: 39 });
+                        }
+                        else if (selectedAnnotation.annotationType === "Cloud") {
+                            selectedAnnotation.vertexPoints.push(
+                                    { x: selectedAnnotation.x, y: selectedAnnotation.y },
+                                    { x: selectedAnnotation.x + selectedAnnotation.width, y: selectedAnnotation.y },
+                                    { x: selectedAnnotation.x + selectedAnnotation.width, y: selectedAnnotation.y + selectedAnnotation.height },
+                                    { x: selectedAnnotation.x, y: selectedAnnotation.y + selectedAnnotation.height },
+                                    { x: selectedAnnotation.x, y: selectedAnnotation.y }
+                                );
                         }
                         else if (selectedAnnotation.annotationType === "Perimeter") {
                             selectedAnnotation.vertexPoints.push({ x: 100, y: 100 }, { x: 185, y: 100 }, { x: 186, y: 162 });
@@ -1370,7 +1452,15 @@ this.default = function () {
                             selectedAnnotation.vertexPoints.push({ x: 100, y: 100 }, { x: 100, y: 209 }, { x: 220, y: 209 }, { x: 220, y: 99 }, { x: 100, y: 100 });
                         }
                     }
-                    viewer.annotation.addAnnotation(selectedAnnotation.annotationType, currentAnnotationSettings);
+                    if (selectedAnnotation.annotationType === "Cloud") {
+                        currentAnnotationSettings.borderStyle = "Cloud";
+                        currentAnnotationSettings.strokeColor = currentAnnotationSettings.strokeColor || "FFFFFF00";
+                        currentAnnotationSettings.fillColor = currentAnnotationSettings.fillColor || "transparent";
+                        viewer.annotation.addAnnotation("Polygon", currentAnnotationSettings);
+                    }
+                    else {
+                        viewer.annotation.addAnnotation(selectedAnnotation.annotationType, currentAnnotationSettings);
+                    }
                     break;
                 }
             case "Radius":
@@ -1391,6 +1481,56 @@ this.default = function () {
                     viewer.annotation.addAnnotation(selectedAnnotation.annotationType, currentAnnotationSettings);
                     break;
                 }
+            case "Callout":
+                {
+                    viewer.annotation.addAnnotation("Callout", {
+                        pageNumber: selectedAnnotation.pageNumber,
+                        offset: { x: selectedAnnotation.x, y: selectedAnnotation.y },
+                        width: selectedAnnotation.width,
+                        height: selectedAnnotation.height,
+                        defaultText: selectedAnnotation.defaultText || "Syncfusion",
+                        fontFamily: selectedAnnotation.fontFamily,
+                        fontSize: selectedAnnotation.fontSize,
+                        fontColor: selectedAnnotation.fontColor,
+                        textAlignment: selectedAnnotation.alignment,
+                        strokeColor: selectedAnnotation.strokeColor,
+                        fillColor: selectedAnnotation.fillColor,
+                        opacity: Number(selectedAnnotation.opacity) / 100,
+                        thickness: selectedAnnotation.thickness,
+                        author: selectedAnnotation.author,
+                        note: selectedAnnotation.comment,
+                        isPrint: selectedAnnotation.isPrint,
+                        isLock: selectedAnnotation.isLocked,
+                        lineEndingStyle: "Open",
+                        calloutLines: [
+                            { x: 40, y: 20 },
+                            { x: 100, y: 100 },
+                            { x: 220, y: 140 }
+                        ]
+                    });
+                    break;
+                }
+                case "Link":
+                case "InternalPageLink":
+                {
+                    viewer.annotation.addAnnotation("Link", {
+                        pageNumber: selectedAnnotation.pageNumber - 1,
+                        offset: {
+                            x: selectedAnnotation.x,
+                            y: selectedAnnotation.y
+                        },
+                        width: 200,
+                        height: 100,
+                        destinationPageIndex: 1,
+                        destinationLocation: {
+                            x: 100,
+                            y: 100
+                        },
+                        zoomValue: 2,
+                        strokeColor: '#ff0000'
+                    });
+                    break;
+                }
             case "Ink":
                 {
                     if (selectedAnnotation.inkAnnotation === "Syncfusion") {
@@ -1404,7 +1544,25 @@ this.default = function () {
                     }
                     currentAnnotationSettings.path = selectedAnnotation.path;
                     currentAnnotationSettings.isCommentLock = selectedAnnotation.isLocked;
-                    viewer.annotation.addAnnotation(selectedAnnotation.annotationType, currentAnnotationSettings);
+                    if (selectedAnnotation.annotationType === "FreehandHighlight") {
+                        currentAnnotationSettings.enableInkHighlight = true;
+                        viewer.annotation.addAnnotation("Ink", currentAnnotationSettings);
+                    }
+                    else {
+                        viewer.annotation.addAnnotation(selectedAnnotation.annotationType, currentAnnotationSettings);
+                    }
+                    break;
+                }
+
+            case "FreehandHighlight":
+                {
+                    selectedAnnotation.path = '[{\"command\":\"M\",\"x\":244.83334350585938,\"y\":982.0000305175781},{\"command\":\"L\",\"x\":244.83334350585938,\"y\":982.0000305175781},{\"command\":\"L\",\"x\":250.83334350585938,\"y\":953.3333435058594},{\"command\":\"L\",\"x\":252.83334350585938,\"y\":946.0000305175781},{\"command\":\"L\",\"x\":254.16668701171875,\"y\":940.6667175292969},{\"command\":\"L\",\"x\":256.8333435058594,\"y\":931.3333435058594},{\"command\":\"L\",\"x\":257.5,\"y\":929.3333435058594},{\"command\":\"L\",\"x\":258.8333435058594,\"y\":926.6667175292969},{\"command\":\"L\",\"x\":259.5,\"y\":924.0000305175781},{\"command\":\"L\",\"x\":259.5,\"y\":922.6667175292969},{\"command\":\"L\",\"x\":258.8333435058594,\"y\":922.0000305175781},{\"command\":\"L\",\"x\":258.16668701171875,\"y\":922.0000305175781},{\"command\":\"L\",\"x\":256.8333435058594,\"y\":922.0000305175781},{\"command\":\"L\",\"x\":256.16668701171875,\"y\":922.6667175292969},{\"command\":\"L\",\"x\":254.83334350585938,\"y\":923.3333435058594},{\"command\":\"L\",\"x\":254.16668701171875,\"y\":923.3333435058594},{\"command\":\"L\",\"x\":253.5,\"y\":923.3333435058594},{\"command\":\"L\",\"x\":252.83334350585938,\"y\":925.3333435058594},{\"command\":\"L\",\"x\":252.83334350585938,\"y\":927.3333435058594},{\"command\":\"L\",\"x\":252.83334350585938,\"y\":936.0000305175781},{\"command\":\"L\",\"x\":253.5,\"y\":940.6667175292969},{\"command\":\"L\",\"x\":254.83334350585938,\"y\":944.6667175292969},{\"command\":\"L\",\"x\":260.16668701171875,\"y\":952.0000305175781},{\"command\":\"L\",\"x\":264.16668701171875,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":274.16668701171875,\"y\":958.6667175292969},{\"command\":\"L\",\"x\":278.16668701171875,\"y\":960.0000305175781},{\"command\":\"L\",\"x\":281.5,\"y\":961.3333435058594},{\"command\":\"L\",\"x\":285.5,\"y\":964.6667175292969},{\"command\":\"L\",\"x\":286.8333740234375,\"y\":967.3333435058594},{\"command\":\"L\",\"x\":286.8333740234375,\"y\":970.0000305175781},{\"command\":\"L\",\"x\":282.8333740234375,\"y\":978.6667175292969},{\"command\":\"L\",\"x\":278.16668701171875,\"y\":983.3333435058594},{\"command\":\"L\",\"x\":266.16668701171875,\"y\":991.3333435058594},{\"command\":\"L\",\"x\":259.5,\"y\":993.3333435058594},{\"command\":\"L\",\"x\":252.16668701171875,\"y\":994.0000305175781},{\"command\":\"L\",\"x\":240.83334350585938,\"y\":991.3333435058594},{\"command\":\"L\",\"x\":236.16668701171875,\"y\":988.6667175292969},{\"command\":\"L\",\"x\":230.16668701171875,\"y\":982.6667175292969},{\"command\":\"L\",\"x\":228.83334350585938,\"y\":980.6667175292969},{\"command\":\"L\",\"x\":228.16668701171875,\"y\":978.6667175292969},{\"command\":\"L\",\"x\":228.83334350585938,\"y\":974.6667175292969},{\"command\":\"L\",\"x\":230.16668701171875,\"y\":973.3333435058594},{\"command\":\"L\",\"x\":236.16668701171875,\"y\":971.3333435058594},{\"command\":\"L\",\"x\":240.83334350585938,\"y\":971.3333435058594},{\"command\":\"L\",\"x\":246.16668701171875,\"y\":972.0000305175781},{\"command\":\"L\",\"x\":257.5,\"y\":974.6667175292969},{\"command\":\"L\",\"x\":262.8333435058594,\"y\":976.0000305175781},{\"command\":\"L\",\"x\":269.5,\"y\":977.3333435058594},{\"command\":\"L\",\"x\":276.16668701171875,\"y\":978.6667175292969},{\"command\":\"L\",\"x\":279.5,\"y\":978.0000305175781},{\"command\":\"L\",\"x\":285.5,\"y\":976.6667175292969},{\"command\":\"L\",\"x\":288.16668701171875,\"y\":974.6667175292969},{\"command\":\"L\",\"x\":292.8333740234375,\"y\":969.3333435058594},{\"command\":\"L\",\"x\":293.5,\"y\":966.6667175292969},{\"command\":\"L\",\"x\":294.16668701171875,\"y\":964.0000305175781},{\"command\":\"L\",\"x\":293.5,\"y\":960.0000305175781},{\"command\":\"L\",\"x\":293.5,\"y\":958.0000305175781},{\"command\":\"L\",\"x\":292.8333740234375,\"y\":956.6667175292969},{\"command\":\"L\",\"x\":291.5,\"y\":954.6667175292969},{\"command\":\"L\",\"x\":291.5,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":291.5,\"y\":953.3333435058594},{\"command\":\"L\",\"x\":291.5,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":292.16668701171875,\"y\":954.6667175292969},{\"command\":\"L\",\"x\":292.8333740234375,\"y\":956.0000305175781},{\"command\":\"L\",\"x\":294.16668701171875,\"y\":961.3333435058594},{\"command\":\"L\",\"x\":295.5,\"y\":964.6667175292969},{\"command\":\"L\",\"x\":297.5,\"y\":969.3333435058594},{\"command\":\"L\",\"x\":298.8333740234375,\"y\":970.6667175292969},{\"command\":\"L\",\"x\":301.5,\"y\":970.0000305175781},{\"command\":\"L\",\"x\":304.16668701171875,\"y\":968.6667175292969},{\"command\":\"L\",\"x\":305.5,\"y\":966.0000305175781},{\"command\":\"L\",\"x\":308.8333740234375,\"y\":960.0000305175781},{\"command\":\"L\",\"x\":310.16668701171875,\"y\":957.3333435058594},{\"command\":\"L\",\"x\":310.8333740234375,\"y\":956.0000305175781},{\"command\":\"L\",\"x\":310.8333740234375,\"y\":954.6667175292969},{\"command\":\"L\",\"x\":310.8333740234375,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":311.5,\"y\":956.0000305175781},{\"command\":\"L\",\"x\":312.8333740234375,\"y\":959.3333435058594},{\"command\":\"L\",\"x\":316.16668701171875,\"y\":968.0000305175781},{\"command\":\"L\",\"x\":317.5,\"y\":972.6667175292969},{\"command\":\"L\",\"x\":318.16668701171875,\"y\":977.3333435058594},{\"command\":\"L\",\"x\":319.5,\"y\":983.3333435058594},{\"command\":\"L\",\"x\":319.5,\"y\":986.0000305175781},{\"command\":\"L\",\"x\":319.5,\"y\":988.0000305175781},{\"command\":\"L\",\"x\":318.8333740234375,\"y\":988.0000305175781},{\"command\":\"L\",\"x\":318.16668701171875,\"y\":988.6667175292969},{\"command\":\"L\",\"x\":316.16668701171875,\"y\":987.3333435058594},{\"command\":\"L\",\"x\":314.8333740234375,\"y\":985.3333435058594},{\"command\":\"L\",\"x\":314.16668701171875,\"y\":980.6667175292969},{\"command\":\"L\",\"x\":314.8333740234375,\"y\":974.6667175292969},{\"command\":\"L\",\"x\":316.16668701171875,\"y\":969.3333435058594},{\"command\":\"L\",\"x\":319.5,\"y\":960.6667175292969},{\"command\":\"L\",\"x\":320.16668701171875,\"y\":957.3333435058594},{\"command\":\"L\",\"x\":321.5,\"y\":955.3333435058594},{\"command\":\"L\",\"x\":322.16668701171875,\"y\":953.3333435058594},{\"command\":\"L\",\"x\":322.8333740234375,\"y\":952.6667175292969},{\"command\":\"L\",\"x\":324.16668701171875,\"y\":952.6667175292969},{\"command\":\"L\",\"x\":324.8333740234375,\"y\":953.3333435058594},{\"command\":\"L\",\"x\":326.8333740234375,\"y\":956.0000305175781},{\"command\":\"L\",\"x\":328.16668701171875,\"y\":958.0000305175781},{\"command\":\"L\",\"x\":328.8333740234375,\"y\":960.0000305175781},{\"command\":\"L\",\"x\":329.5,\"y\":962.0000305175781},{\"command\":\"L\",\"x\":330.16668701171875,\"y\":962.0000305175781},{\"command\":\"L\",\"x\":330.16668701171875,\"y\":962.6667175292969},{\"command\":\"L\",\"x\":330.16668701171875,\"y\":962.0000305175781},{\"command\":\"L\",\"x\":330.8333740234375,\"y\":960.0000305175781},{\"command\":\"L\",\"x\":331.5,\"y\":956.0000305175781},{\"command\":\"L\",\"x\":332.8333740234375,\"y\":952.0000305175781},{\"command\":\"L\",\"x\":333.5,\"y\":950.0000305175781},{\"command\":\"L\",\"x\":334.8333740234375,\"y\":948.6667175292969},{\"command\":\"L\",\"x\":335.5,\"y\":948.6667175292969},{\"command\":\"L\",\"x\":336.16668701171875,\"y\":948.6667175292969},{\"command\":\"L\",\"x\":337.5,\"y\":950.6667175292969},{\"command\":\"L\",\"x\":338.8333740234375,\"y\":952.0000305175781},{\"command\":\"L\",\"x\":340.8333740234375,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":341.5,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":342.8333740234375,\"y\":954.6667175292969},{\"command\":\"L\",\"x\":344.8333740234375,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":346.8333740234375,\"y\":952.6667175292969},{\"command\":\"L\",\"x\":349.5,\"y\":949.3333435058594},{\"command\":\"L\",\"x\":350.8333740234375,\"y\":948.0000305175781},{\"command\":\"L\",\"x\":351.5,\"y\":946.6667175292969},{\"command\":\"L\",\"x\":352.8333740234375,\"y\":944.0000305175781},{\"command\":\"L\",\"x\":352.8333740234375,\"y\":943.3333435058594},{\"command\":\"L\",\"x\":354.16668701171875,\"y\":942.0000305175781},{\"command\":\"L\",\"x\":354.8333740234375,\"y\":942.0000305175781},{\"command\":\"L\",\"x\":354.8333740234375,\"y\":942.6667175292969},{\"command\":\"L\",\"x\":354.16668701171875,\"y\":943.3333435058594},{\"command\":\"L\",\"x\":354.16668701171875,\"y\":946.6667175292969},{\"command\":\"L\",\"x\":354.16668701171875,\"y\":950.0000305175781},{\"command\":\"L\",\"x\":355.5,\"y\":956.0000305175781},{\"command\":\"L\",\"x\":356.16668701171875,\"y\":957.3333435058594},{\"command\":\"L\",\"x\":358.16668701171875,\"y\":959.3333435058594},{\"command\":\"L\",\"x\":360.16668701171875,\"y\":958.0000305175781},{\"command\":\"L\",\"x\":364.16668701171875,\"y\":956.0000305175781},{\"command\":\"L\",\"x\":370.8333740234375,\"y\":948.6667175292969},{\"command\":\"L\",\"x\":373.5,\"y\":943.3333435058594},{\"command\":\"L\",\"x\":375.5,\"y\":937.3333435058594},{\"command\":\"L\",\"x\":376.16668701171875,\"y\":933.3333435058594},{\"command\":\"L\",\"x\":376.8333740234375,\"y\":931.3333435058594},{\"command\":\"L\",\"x\":376.8333740234375,\"y\":930.0000305175781},{\"command\":\"L\",\"x\":376.8333740234375,\"y\":929.3333435058594},{\"command\":\"L\",\"x\":376.16668701171875,\"y\":930.0000305175781},{\"command\":\"L\",\"x\":375.5,\"y\":932.0000305175781},{\"command\":\"L\",\"x\":375.5,\"y\":937.3333435058594},{\"command\":\"L\",\"x\":374.8333740234375,\"y\":953.3333435058594},{\"command\":\"L\",\"x\":374.8333740234375,\"y\":960.6667175292969},{\"command\":\"L\",\"x\":375.5,\"y\":966.0000305175781},{\"command\":\"L\",\"x\":377.5,\"y\":974.6667175292969},{\"command\":\"L\",\"x\":378.16668701171875,\"y\":977.3333435058594},{\"command\":\"L\",\"x\":380.8333740234375,\"y\":981.3333435058594},{\"command\":\"L\",\"x\":382.16668701171875,\"y\":982.6667175292969},{\"command\":\"L\",\"x\":383.5,\"y\":982.6667175292969},{\"command\":\"L\",\"x\":387.5,\"y\":982.6667175292969},{\"command\":\"L\",\"x\":389.5,\"y\":980.6667175292969},{\"command\":\"L\",\"x\":392.16668701171875,\"y\":976.6667175292969},{\"command\":\"L\",\"x\":392.8333740234375,\"y\":973.3333435058594},{\"command\":\"L\",\"x\":392.16668701171875,\"y\":970.0000305175781},{\"command\":\"L\",\"x\":388.8333740234375,\"y\":965.3333435058594},{\"command\":\"L\",\"x\":385.5,\"y\":964.0000305175781},{\"command\":\"L\",\"x\":382.8333740234375,\"y\":964.0000305175781},{\"command\":\"L\",\"x\":377.5,\"y\":964.0000305175781},{\"command\":\"L\",\"x\":375.5,\"y\":964.6667175292969},{\"command\":\"L\",\"x\":373.5,\"y\":965.3333435058594},{\"command\":\"L\",\"x\":374.8333740234375,\"y\":963.3333435058594},{\"command\":\"L\",\"x\":376.8333740234375,\"y\":961.3333435058594},{\"command\":\"L\",\"x\":382.16668701171875,\"y\":956.0000305175781},{\"command\":\"L\",\"x\":384.16668701171875,\"y\":953.3333435058594},{\"command\":\"L\",\"x\":387.5,\"y\":950.6667175292969},{\"command\":\"L\",\"x\":388.16668701171875,\"y\":952.0000305175781},{\"command\":\"L\",\"x\":388.16668701171875,\"y\":952.6667175292969},{\"command\":\"L\",\"x\":388.8333740234375,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":388.8333740234375,\"y\":954.6667175292969},{\"command\":\"L\",\"x\":389.5,\"y\":959.3333435058594},{\"command\":\"L\",\"x\":389.5,\"y\":960.6667175292969},{\"command\":\"L\",\"x\":390.16668701171875,\"y\":961.3333435058594},{\"command\":\"L\",\"x\":390.8333740234375,\"y\":960.6667175292969},{\"command\":\"L\",\"x\":393.5,\"y\":958.0000305175781},{\"command\":\"L\",\"x\":396.8333740234375,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":398.16668701171875,\"y\":952.0000305175781},{\"command\":\"L\",\"x\":400.16668701171875,\"y\":949.3333435058594},{\"command\":\"L\",\"x\":400.16668701171875,\"y\":948.6667175292969},{\"command\":\"L\",\"x\":400.8333740234375,\"y\":948.0000305175781},{\"command\":\"L\",\"x\":400.8333740234375,\"y\":947.3333435058594},{\"command\":\"L\",\"x\":401.5,\"y\":948.0000305175781},{\"command\":\"L\",\"x\":402.16668701171875,\"y\":949.3333435058594},{\"command\":\"L\",\"x\":403.5,\"y\":950.6667175292969},{\"command\":\"L\",\"x\":404.8333740234375,\"y\":953.3333435058594},{\"command\":\"L\",\"x\":406.16668701171875,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":407.5,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":410.16668701171875,\"y\":952.0000305175781},{\"command\":\"L\",\"x\":412.16668701171875,\"y\":949.3333435058594},{\"command\":\"L\",\"x\":414.16668701171875,\"y\":944.6667175292969},{\"command\":\"L\",\"x\":414.16668701171875,\"y\":942.0000305175781},{\"command\":\"L\",\"x\":414.16668701171875,\"y\":940.6667175292969},{\"command\":\"L\",\"x\":414.16668701171875,\"y\":938.6667175292969},{\"command\":\"L\",\"x\":414.16668701171875,\"y\":938.0000305175781},{\"command\":\"L\",\"x\":415.5,\"y\":939.3333435058594},{\"command\":\"L\",\"x\":418.8333740234375,\"y\":942.6667175292969},{\"command\":\"L\",\"x\":420.16668701171875,\"y\":945.3333435058594},{\"command\":\"L\",\"x\":421.5,\"y\":946.6667175292969},{\"command\":\"L\",\"x\":422.8333740234375,\"y\":950.0000305175781},{\"command\":\"L\",\"x\":423.5,\"y\":950.6667175292969},{\"command\":\"L\",\"x\":423.5,\"y\":953.3333435058594},{\"command\":\"L\",\"x\":422.8333740234375,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":421.5,\"y\":955.3333435058594},{\"command\":\"L\",\"x\":421.5,\"y\":956.0000305175781},{\"command\":\"L\",\"x\":422.16668701171875,\"y\":954.6667175292969},{\"command\":\"L\",\"x\":422.8333740234375,\"y\":954.0000305175781},{\"command\":\"L\",\"x\":424.8333740234375,\"y\":950.6667175292969},{\"command\":\"L\",\"x\":425.5,\"y\":948.6667175292969},{\"command\":\"L\",\"x\":428.16668701171875,\"y\":945.3333435058594},{\"command\":\"L\",\"x\":428.8333740234375,\"y\":943.3333435058594},{\"command\":\"L\",\"x\":428.8333740234375,\"y\":942.6667175292969},{\"command\":\"L\",\"x\":428.8333740234375,\"y\":943.3333435058594},{\"command\":\"L\",\"x\":428.8333740234375,\"y\":945.3333435058594},{\"command\":\"L\",\"x\":428.8333740234375,\"y\":948.0000305175781},{\"command\":\"L\",\"x\":428.8333740234375,\"y\":950.0000305175781},{\"command\":\"L\",\"x\":429.5,\"y\":953.3333435058594},{\"command\":\"L\",\"x\":430.16668701171875,\"y\":953.3333435058594},{\"command\":\"L\",\"x\":432.8333740234375,\"y\":952.6667175292969},{\"command\":\"L\",\"x\":434.8333740234375,\"y\":950.6667175292969},{\"command\":\"L\",\"x\":437.5,\"y\":948.6667175292969},{\"command\":\"L\",\"x\":440.16668701171875,\"y\":944.6667175292969},{\"command\":\"L\",\"x\":441.5,\"y\":942.6667175292969},{\"command\":\"L\",\"x\":442.16668701171875,\"y\":942.0000305175781},{\"command\":\"L\",\"x\":442.8333740234375,\"y\":941.3333435058594},{\"command\":\"L\",\"x\":442.8333740234375,\"y\":942.0000305175781},{\"command\":\"L\",\"x\":442.8333740234375,\"y\":943.3333435058594},{\"command\":\"L\",\"x\":442.8333740234375,\"y\":944.6667175292969},{\"command\":\"L\",\"x\":442.8333740234375,\"y\":946.0000305175781},{\"command\":\"L\",\"x\":443.5,\"y\":949.3333435058594},{\"command\":\"L\",\"x\":444.16668701171875,\"y\":950.6667175292969},{\"command\":\"L\",\"x\":445.5,\"y\":950.6667175292969},{\"command\":\"L\",\"x\":447.5,\"y\":950.6667175292969},{\"command\":\"L\",\"x\":450.16668701171875,\"y\":948.6667175292969},{\"command\":\"L\",\"x\":452.16668701171875,\"y\":945.3333435058594},{\"command\":\"L\",\"x\":453.5,\"y\":942.6667175292969},{\"command\":\"L\",\"x\":452.8333740234375,\"y\":938.6667175292969},{\"command\":\"L\",\"x\":452.16668701171875,\"y\":937.3333435058594},{\"command\":\"L\",\"x\":450.8333740234375,\"y\":936.6667175292969},{\"command\":\"L\",\"x\":448.8333740234375,\"y\":936.0000305175781},{\"command\":\"L\",\"x\":447.5,\"y\":936.6667175292969},{\"command\":\"L\",\"x\":446.16668701171875,\"y\":937.3333435058594},{\"command\":\"L\",\"x\":445.5,\"y\":938.6667175292969},{\"command\":\"L\",\"x\":445.5,\"y\":939.3333435058594},{\"command\":\"L\",\"x\":446.16668701171875,\"y\":939.3333435058594},{\"command\":\"L\",\"x\":446.8333740234375,\"y\":939.3333435058594},{\"command\":\"L\",\"x\":452.16668701171875,\"y\":937.3333435058594},{\"command\":\"L\",\"x\":454.8333740234375,\"y\":936.6667175292969},{\"command\":\"L\",\"x\":456.8333740234375,\"y\":936.0000305175781},{\"command\":\"L\",\"x\":459.5,\"y\":936.6667175292969},{\"command\":\"L\",\"x\":460.8333740234375,\"y\":937.3333435058594},{\"command\":\"L\",\"x\":461.5,\"y\":938.6667175292969},{\"command\":\"L\",\"x\":462.16668701171875,\"y\":942.0000305175781},{\"command\":\"L\",\"x\":462.16668701171875,\"y\":942.6667175292969},{\"command\":\"L\",\"x\":462.16668701171875,\"y\":944.0000305175781},{\"command\":\"L\",\"x\":462.16668701171875,\"y\":943.3333435058594},{\"command\":\"L\",\"x\":462.16668701171875,\"y\":942.6667175292969},{\"command\":\"L\",\"x\":462.16668701171875,\"y\":941.3333435058594},{\"command\":\"L\",\"x\":462.8333740234375,\"y\":938.6667175292969},{\"command\":\"L\",\"x\":464.16668701171875,\"y\":935.3333435058594},{\"command\":\"L\",\"x\":465.5,\"y\":933.3333435058594},{\"command\":\"L\",\"x\":466.16668701171875,\"y\":932.6667175292969},{\"command\":\"L\",\"x\":467.5,\"y\":933.3333435058594},{\"command\":\"L\",\"x\":469.5,\"y\":935.3333435058594},{\"command\":\"L\",\"x\":470.16668701171875,\"y\":938.6667175292969},{\"command\":\"L\",\"x\":472.8333740234375,\"y\":943.3333435058594},{\"command\":\"L\",\"x\":472.8333740234375,\"y\":944.6667175292969},{\"command\":\"L\",\"x\":474.16668701171875,\"y\":944.6667175292969},{\"command\":\"L\",\"x\":475.5,\"y\":944.0000305175781},{\"command\":\"L\",\"x\":478.16668701171875,\"y\":941.3333435058594},{\"command\":\"L\",\"x\":481.5,\"y\":937.3333435058594},{\"command\":\"L\",\"x\":484.8333740234375,\"y\":934.0000305175781},{\"command\":\"L\",\"x\":488.8333740234375,\"y\":929.3333435058594},{\"command\":\"L\",\"x\":489.5,\"y\":928.0000305175781}]';
+                    currentAnnotationSettings.path = selectedAnnotation.path;
+                    currentAnnotationSettings.isCommentLock = selectedAnnotation.isLocked;
+                    currentAnnotationSettings.enableInkHighlight = true;
+                    currentAnnotationSettings.strokeColor = selectedAnnotation.strokeColor || "#FFBF00";
+                    currentAnnotationSettings.thickness = selectedAnnotation.thickness || 12;
+                    viewer.annotation.addAnnotation("Ink", currentAnnotationSettings);
                     break;
                 }
 
@@ -1433,8 +1591,10 @@ this.default = function () {
         }
         var newAnnotation = viewer.annotationCollection[viewer.annotationCollection.length - 1];
         if (newAnnotation) {
-            var updatedAnnotation = updateAnnotationComments(newAnnotation);
-            viewer.annotation.editAnnotation(updatedAnnotation);
+                if (newAnnotation.shapeAnnotationType !== "Link") {
+                    var updatedAnnotation = updateAnnotationComments(newAnnotation);
+                    viewer.annotation.editAnnotation(updatedAnnotation);
+            }
         }
         resetReplies();
     };
@@ -1554,6 +1714,9 @@ this.default = function () {
             else if (collection.indent === "PolygonDimension") {
                 selectedAnnotation.annotationType = "Area";
             }
+            else if (collection.borderStyle === "Cloud" || collection.cloudIntensity) {
+                selectedAnnotation.annotationType = "Cloud";
+            }
             else {
                 selectedAnnotation.annotationType = "Polygon";
             }
@@ -1576,12 +1739,22 @@ this.default = function () {
             annotationListObj.dataBind();
         }
         else if (collection.shapeAnnotationType === "FreeText") {
-            selectedAnnotation.annotationType = "FreeText";
+            if (collection.subject === "Callout" || collection.calloutLines || collection.lineEndingStyle) {
+                selectedAnnotation.annotationType = "Callout";
+            }
+            else {
+                selectedAnnotation.annotationType = "FreeText";
+            }
+            annotationListObj.value = selectedAnnotation.annotationType;
+            annotationListObj.dataBind();
+        }
+        else if (collection.shapeAnnotationType === "Link") {
+            selectedAnnotation.annotationType = "InternalPageLink";
             annotationListObj.value = selectedAnnotation.annotationType;
             annotationListObj.dataBind();
         }
         else if (collection.shapeAnnotationType === "Ink") {
-            selectedAnnotation.annotationType = "Ink";
+            selectedAnnotation.annotationType = collection.enableInkHighlight ? "FreehandHighlight" : "Ink";
             annotationListObj.value = selectedAnnotation.annotationType;
             annotationListObj.dataBind();
         }
@@ -1686,7 +1859,7 @@ this.default = function () {
             YPositionObj.value = collection.bounds[0].right;
             YPositionObj.dataBind();
         }
-        else if (selectedAnnotation.annotationType === "FreeText") {
+        else if (selectedAnnotation.annotationType === "FreeText" || selectedAnnotation.annotationType === "Callout") {
             //for updating the property panel
             selectedAnnotation.width = collection.bounds.width;
             widthObj.value = collection.bounds.width;
@@ -1766,7 +1939,7 @@ this.default = function () {
                 leaderLengthObj.dataBind();
             }
         }
-        else if (selectedAnnotation.annotationType === "Ink") {
+        else if (selectedAnnotation.annotationType === "Ink" || selectedAnnotation.annotationType === "FreehandHighlight") {
             selectedAnnotation.width = collection.bounds.width;
             widthObj.value = collection.bounds.width;
             widthObj.dataBind();
@@ -1790,7 +1963,7 @@ this.default = function () {
             //binding values to x and y positions
             selectedAnnotation.x = collection.bounds.x ? collection.bounds.x : collection.bounds.left;
             selectedAnnotation.y = collection.bounds.y ? collection.bounds.y : collection.bounds.top;
-            if (selectedAnnotation.annotationType === "Polygon" || selectedAnnotation.annotationType === "Perimeter" || selectedAnnotation.annotationType === "Area" || selectedAnnotation.annotationType === "Volume") {
+            if (selectedAnnotation.annotationType === "Polygon" || selectedAnnotation.annotationType === "Cloud" || selectedAnnotation.annotationType === "Perimeter" || selectedAnnotation.annotationType === "Area" || selectedAnnotation.annotationType === "Volume") {
                 selectedAnnotation.x = collection.vertexPoints[0].x;
                 selectedAnnotation.y = collection.vertexPoints[0].y;
             }
@@ -1800,7 +1973,7 @@ this.default = function () {
             YPositionObj.dataBind();
         }
 
-        if (selectedAnnotation.annotationType === "Line" || selectedAnnotation.annotationType === "Arrow" || selectedAnnotation.annotationType === "Polygon" || selectedAnnotation.annotationType === "Perimeter" || selectedAnnotation.annotationType === "Area" || selectedAnnotation.annotationType === "Volume" || selectedAnnotation.annotationType === "Radius" || selectedAnnotation.annotationType === "Distance") {
+        if (selectedAnnotation.annotationType === "Line" || selectedAnnotation.annotationType === "Arrow" || selectedAnnotation.annotationType === "Polygon" || selectedAnnotation.annotationType === "Cloud" || selectedAnnotation.annotationType === "Perimeter" || selectedAnnotation.annotationType === "Area" || selectedAnnotation.annotationType === "Volume" || selectedAnnotation.annotationType === "Radius" || selectedAnnotation.annotationType === "Distance") {
             selectedAnnotation.vertexPoints = collection.vertexPoints;
             if (selectedAnnotation.annotationType != "Distance" && selectedAnnotation.annotationType != "Line" && selectedAnnotation.annotationType != "Arrow" && selectedAnnotation.annotationType != "Radius") {
                 //showVertex();
@@ -1845,7 +2018,7 @@ this.default = function () {
             fillColorPickerObj.dataBind();
         }
         else {
-            if (selectedAnnotation.annotationType === "Ink" && !collection.fillColor) {
+            if ((selectedAnnotation.annotationType === "Ink" || selectedAnnotation.annotationType === "FreehandHighlight") && !collection.fillColor) {
                 collection.fillColor = "#ffffff00";
             }
             selectedAnnotation.fillColor = collection.fillColor ? (collection.fillColor.includes("rgba") ? rgbaStringToHex(collection.fillColor) : collection.fillColor) : "";
@@ -1902,8 +2075,8 @@ this.default = function () {
     //Creating file upload component for custom stamp
     var uploadObj = new ej.inputs.Uploader({
         asyncSettings: {
-            saveUrl: 'http://localhost:62527/api/FileUploader/Save',
-            removeUrl: 'http://localhost:62527/api/FileUploader/Remove'
+            saveUrl: 'https://document.syncfusion.com/web-services/pdf-viewer/api/FileUploader/Save',
+            removeUrl: 'https://document.syncfusion.com/web-services/pdf-viewer/api/FileUploader/Remove'
         },
         dropArea: dropElement,
         success: onFileSuccess,
@@ -2128,7 +2301,7 @@ this.default = function () {
                 currentAnnotation.bounds.Top = selectedAnnotation.y;
             }
         }
-        else if (currentAnnotation.shapeAnnotationType === "Ink" || currentAnnotation.shapeAnnotationType === "StickyNotes" || currentAnnotation.shapeAnnotationType === "Square" || currentAnnotation.shapeAnnotationType === "Circle" || currentAnnotation.shapeAnnotationType === "Radius" || currentAnnotation.shapeAnnotationType === "FreeText") {
+        else if (currentAnnotation.shapeAnnotationType === "Ink" || currentAnnotation.shapeAnnotationType === "StickyNotes" || currentAnnotation.shapeAnnotationType === "Square" || currentAnnotation.shapeAnnotationType === "Circle" || currentAnnotation.shapeAnnotationType === "Radius" || currentAnnotation.shapeAnnotationType === "FreeText" || currentAnnotation.shapeAnnotationType === "Callout") {
             currentAnnotation.bounds.width = selectedAnnotation.width;
             currentAnnotation.bounds.height = selectedAnnotation.height;
             currentAnnotation.bounds.x = selectedAnnotation.x;
@@ -2163,7 +2336,7 @@ this.default = function () {
                 currentAnnotation.subject = "LineDimension";
             }
         }
-        else if (selectedAnnotation.annotationType === "FreeText") {
+        else if (selectedAnnotation.annotationType === "FreeText" || selectedAnnotation.annotationType === "Callout") {
             currentAnnotation.textAlign = selectedAnnotation.alignment;
             if (selectedAnnotation.fontStyle === "Bold") {
                 currentAnnotation.font.isBold = true;
@@ -2676,6 +2849,7 @@ this.default = function () {
 
         // Check annotation type (Polygon, Perimeter, etc.)
         if (selectedAnnotation.annotationType === "Polygon" ||
+            selectedAnnotation.annotationType === "Cloud" ||
             selectedAnnotation.annotationType === "Perimeter" ||
             selectedAnnotation.annotationType === "Area" ||
             selectedAnnotation.annotationType === "Volume") {

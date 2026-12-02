@@ -44,7 +44,7 @@
         },
         {
             "url":"pdf-navigation", "name": "Programmatic Navigation", "description":"Demonstrates PDF viewer navigation features including bookmarks, page thumbnails, and text search for efficient document navigation and discovery.", "category": "Navigation",
-            "type": "new", "api": {
+            "api": {
                 "PdfViewer": [
                    "documentPath"
                 ]
@@ -87,7 +87,7 @@
         },
         {
             "url":"semantic-text-comparison" , "name": "Semantic Text Comparison" , "description": "This sample demonstrates semantic text comparison in the PDF Viewer, enabling intelligent similarity analysis and efficient document review." , "category":"Comparison",
-            "type": "new", "api":{
+            "api":{
                 "PdfViewer":[
                     "documentPath"
                 ]
@@ -104,7 +104,7 @@
         },
         {
             "url":"primary-toolbar-customization", "name": "Primary Toolbar Customization" , "description":"This sample demonstrates how to customize the primary toolbar in the PDF Viewer by choosing a defined set of toolbar items.", "category": "Customization", 
-            "type": "new", "api": {
+            "api": {
                 "PdfViewer": [
                     "documentPath",
                     "toolbarSettings"
@@ -113,7 +113,7 @@
         },
         {
             "url":"custom-context-menu", "name": "Context Menu", "description":"This demo for Essential JS 2 PdfViewer shows the default rendering of the PdfViewer with custom context menu configuration.", "category": "Customization", 
-            "type": "update", "api": {
+            "api": {
                 "PdfViewer": [
                     "documentPath"
                 ]
@@ -135,7 +135,7 @@
             }
         },
         {
-            "url":"form-designer", "name": "Form Designer" ,"description":"This sample demonstrates the creation of the supported Form fields in the PDF Viewer such as Textbox, Password, Checkbox, Radio Button, Drop Down, List box, Signature, and Initial. We can also customize these fields and can include new fields through the user interaction by switching to the designer mode.", "category": "PDF Form", "api": {
+            "url":"form-designer", "name": "Form Designer" ,"description":"This sample demonstrates the creation of the supported Form fields in the PDF Viewer such as Textbox, Password, Checkbox, Radio Button, Drop Down, List box, Signature, and Initial. We can also customize these fields and can include new fields through the user interaction by switching to the designer mode.", "category": "PDF Form", "type":"update", "api": {
                 "PdfViewer": [
                    "documentPath"
                 ]
@@ -193,7 +193,7 @@
         },
         {
             "url":"user-restrictions", "name": "User-based Editing Restrictions" ,"description":"Demonstrates user-based editing restrictions with role-based access control. Different users have different permission levels to edit annotations and forms", "category": "Document Security", 
-            "type": "new", "api": {
+            "api": {
                 "PdfViewer": [
                    "documentPath"
                 ]
@@ -203,7 +203,7 @@
             "url": "pdf-text-extractor",
             "name": "Text Extractor",
             "description": "This sample demonstrates the text extraction features of PDF Viewer such as extracting text from the entire PDF document, a specific page, or a selected area, and copying the extracted text to clipboard.",
-            "category": "Annotation", "type": "new",
+            "category": "Annotation", 
             "api": {
                 "PdfViewer": [
                     "documentPath"

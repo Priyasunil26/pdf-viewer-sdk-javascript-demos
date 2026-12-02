@@ -194,7 +194,11 @@
             "Time": "Time",
             "Special": "Special",
             "Enter the Page number": "Enter the page number",
-            "Border Style": "Border Style"
+            "Border Style": "Border Style",
+            "Image Stamp": "Image Stamp",
+            "Text Stamp": "Text Stamp",
+            "Add New Image Stamp": "Add New Image Stamp",
+            "Create New Text Stamp": "Create New Text Stamp"
         },
         "colorpicker": {
             "Apply": "Apply",
@@ -596,7 +600,11 @@
             "Time": "Uhrzeit",
             "Special": "Spezial",
             "Enter the Page number": "Seitennummer eingeben",
-            "Border Style": "Rahmenstil"
+            "Border Style": "Rahmenstil",
+            "Image Stamp": "Bildstempel",
+            "Text Stamp": "Textstempel",
+            "Add New Image Stamp": "Neuen Bildstempel hinzufügen",
+            "Create New Text Stamp": "Neuen Textstempel erstellen"
         },
         "colorpicker": {
             "Apply": "Übernehmen",
@@ -998,7 +1006,11 @@
             "Time": "Heure",
             "Special": "Spécial",
             "Enter the Page number": "Saisir le numéro de page",
-            "Border Style": "Style de bordure"
+            "Border Style": "Style de bordure",
+            "Image Stamp": "Tampon image",
+            "Text Stamp": "Tampon texte",
+            "Add New Image Stamp": "Ajouter un nouveau tampon image",
+            "Create New Text Stamp": "Créer un nouveau tampon texte"
         },
         "colorpicker": {
             "Apply": "Appliquer",
@@ -1400,7 +1412,11 @@
             "Time": "الوقت",
             "Special": "خاص",
             "Enter the Page number": "أدخل رقم الصفحة",
-            "Border Style": "نمط الحدود"
+            "Border Style": "نمط الحدود",
+            "Image Stamp": "ختم صورة",
+            "Text Stamp": "ختم نصي",
+            "Add New Image Stamp": "إضافة ختم صورة جديد",
+            "Create New Text Stamp": "إنشاء ختم نصي جديد"
         },
         "colorpicker": {
             "Apply": "تطبيق",
@@ -1802,7 +1818,11 @@
             "Time": "時間",
             "Special": "特殊",
             "Enter the Page number": "輸入頁碼",
-            "Border Style": "边框样式"
+            "Border Style": "边框样式",
+            "Image Stamp": "圖片圖章",
+            "Text Stamp": "文字圖章",
+            "Add New Image Stamp": "新增圖片圖章",
+            "Create New Text Stamp": "建立新的文字圖章"
         },
         "colorpicker": {
             "Apply": "應用",

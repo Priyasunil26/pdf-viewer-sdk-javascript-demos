@@ -132,7 +132,7 @@ this.default = function () {
         }
         var selected = bookmarks[index];
         if (viewer.bookmark) {
-            viewer.bookmark.goToBookmark(selected.pageIndex, 0);
+            viewer.bookmark.goToBookmark(selected.pageIndex, selected.y);
         }
         setTimeout(function () {
             var bookmarkContainer = document.querySelector('#bookmark_content_area');
@@ -424,7 +424,7 @@ this.default = function () {
             { id: 'last_page', prefixIcon: 'e-icons e-last-page', tooltipText: 'Last Page', align: 'Left' },
             { type: 'Separator', align: 'Left' },
             { template: '<input type="text" id="currentPage" class="e-pv-current-page-number" aria-label="Current page number" inputmode="numeric" />', tooltipText: 'Page Number', type: 'Input', align: 'Left' },
-            { template: '<div style="margin: 0px 6px; font-size: 13px; color: #1f1f1f;"><span id="totalPage">of 0</span></div>', align: 'Left', tooltipText: 'Page Number' },
+            { template: '<div style="margin: 0px 6px; font-size: 13px; color: var(--color-sf-content-text-color, inherit);"><span id="totalPage">of 0</span></div>', align: 'Left', tooltipText: 'Page Number' },
             { type: 'Separator', align: 'Left' },
             { id: 'zoom_out', prefixIcon: 'e-icons e-circle-remove', tooltipText: 'Zoom Out', align: 'Left' },
             { id: 'zoom_in', prefixIcon: 'e-icons e-circle-add', tooltipText: 'Zoom In', align: 'Left' },
@@ -437,6 +437,10 @@ this.default = function () {
         cssClass: 'e-pv-toolbar'
     }, '#toolbar');
 
+    window.addEventListener('resize', function () {
+        if (!toolbar) { return; }
+        toolbar.refreshOverflow();
+    });
     attachBookmarkKeyboardSupport();
 
     // Create PDF Viewer

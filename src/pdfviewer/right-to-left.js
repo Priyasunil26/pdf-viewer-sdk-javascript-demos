@@ -1,4 +1,4 @@
-this.default = function () {
+﻿this.default = function () {
     // Render the PDF viewer control
     var viewer = new ej.pdfviewer.PdfViewer({
         documentPath: "https://cdn.syncfusion.com/content/pdf/rtl-text.pdf",
